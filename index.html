@@ -1,0 +1,3023 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Memories to be remembered</title>
+
+<style>
+
+/* =================================
+   COLOUR THEME
+================================= */
+
+:root {
+    --paper: #f5eee4;
+    --paper2: #eee3d4;
+    --ink: #49392f;
+    --muted: #806e60;
+    --line: #d8c7b5;
+    --rose: #a77d70;
+    --shadow: 0 18px 50px #4a34221a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+}
+
+.script {
+    font-family: "Segoe Script",
+                 "Brush Script MT", cursive;
+    font-weight: 400;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font: 10px Arial, sans-serif;
+    color: var(--muted);
+}
+
+.wrap {
+    width: min(1000px, calc(100% - 36px));
+    margin: auto;
+}
+
+.rule {
+    width: 70px;
+    height: 1px;
+    background: var(--rose);
+    margin: 25px auto;
+}
+
+.button {
+    display: inline-block;
+    border: 1px solid #9f806c;
+    background: transparent;
+    padding: 12px 22px;
+    color: var(--ink);
+    text-decoration: none;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #e8d9ca;
+    transform: translateY(-2px);
+}
+
+
+
+/* =================================
+   MINI BACKGROUND MUSIC PLAYER
+================================= */
+
+#music-player {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+}
+
+#music-panel {
+    display: none;
+    width: 280px;
+    max-width: calc(100vw - 50px);
+
+    background: #fffaf3;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    padding: 18px;
+    margin-bottom: 12px;
+
+    box-shadow: var(--shadow);
+    animation: rise 0.3s ease;
+}
+
+#music-panel.show {
+    display: block;
+}
+
+
+/* SONG TITLE AND ARTIST */
+
+.music-title {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink);
+}
+
+.music-artist {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+
+/* MUSIC CONTROLS */
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#music-button,
+#music-expand,
+#mute-button {
+    background: transparent;
+    color: var(--rose);
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+    flex-shrink: 0;
+}
+
+
+/* PLAY AND PAUSE BUTTON */
+
+#music-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    font-size: 18px;
+    line-height: 1;
+    padding: 0;
+}
+
+
+/* MUTE BUTTON */
+
+#mute-button {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+    border: none;
+    padding: 0;
+}
+
+
+/* FLOATING MUSIC BUTTON */
+
+#music-expand {
+    display: block;
+    margin-left: auto;
+
+    width: 48px;
+    height: 48px;
+
+    font-size: 24px;
+    background: var(--paper);
+
+    box-shadow: 0 4px 15px #4a342220;
+}
+
+#music-button:hover,
+#music-expand:hover {
+    background: var(--rose);
+    color: white;
+}
+
+
+/* VOLUME SLIDER */
+
+#volume-slider {
+    width: 100%;
+    min-width: 0;
+    height: 4px;
+
+    accent-color: var(--rose);
+    cursor: pointer;
+}
+
+#volume-value {
+    font: 11px Arial, sans-serif;
+    color: var(--muted);
+    min-width: 30px;
+}
+
+
+/* SONG SELECTION DROPDOWN */
+
+.song-selection {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+}
+
+.song-selection label {
+    display: block;
+
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2px;
+
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+#song-selector {
+    display: block;
+
+    width: 100%;
+    padding: 10px;
+
+    background: var(--paper);
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+#song-selector:hover,
+#song-selector:focus {
+    border-color: var(--rose);
+}
+
+#song-selector option {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+
+/* PLAYING ANIMATION */
+
+#music-expand.playing {
+    animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+
+    0%, 100% {
+        box-shadow: 0 0 0 0 #a77d7040;
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px #a77d7000;
+    }
+
+}
+
+
+/* MOBILE MUSIC PLAYER */
+
+@media (max-width: 650px) {
+
+    #music-player {
+        bottom: 15px;
+        right: 15px;
+    }
+
+    #music-panel {
+        width: 270px;
+        max-width: calc(100vw - 30px);
+    }
+
+    #music-expand {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* =================================
+   PASSWORD ENTRANCE
+================================= */
+
+#gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #e8dccd;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.gate-card {
+    background: var(--paper);
+    width: min(420px, 100%);
+    padding: 40px 30px;
+    text-align: center;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    animation: rise 1s ease;
+}
+
+.gate-card h1 {
+    font-size: 38px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.gate-card p {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.gate-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--line);
+    background: #fffaf4;
+    font: 16px Georgia;
+    margin: 15px 0;
+    color: var(--ink);
+    text-align: center;
+    outline: none;
+}
+
+#gate-error {
+    color: #9b5148;
+    font: 12px Arial, sans-serif;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+#site {
+    display: none;
+}
+
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+header {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    background: #f5eee4ee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.brand {
+    font-size: 19px;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.navlinks {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.navlinks a {
+    text-decoration: none;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    transition: 0.3s;
+}
+
+.navlinks a:hover {
+    color: var(--rose);
+}
+
+
+/* =================================
+   HOMEPAGE
+================================= */
+
+.hero {
+    min-height: 85vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 90px 20px;
+    position: relative;
+    background: radial-gradient(
+        ellipse,
+        #faf5ec,
+        #eee3d4
+    );
+}
+
+.hero::before,
+.hero::after {
+    content: "✿";
+    position: absolute;
+    color: #b9957f66;
+    font-size: 44px;
+    pointer-events: none;
+}
+
+.hero::before {
+    left: 9%;
+    top: 23%;
+}
+
+.hero::after {
+    right: 10%;
+    bottom: 20%;
+}
+
+.hero-inner {
+    max-width: 690px;
+    animation: rise 1.2s ease;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 86px);
+    line-height: 1.2;
+    font-weight: 400;
+    margin: 18px 0;
+    color: #594438;
+}
+
+.hero .sub {
+    max-width: 440px;
+    margin: 24px auto;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* =================================
+   NAVIGATION LOGOUT BUTTON
+================================= */
+
+.navlinks {
+    align-items: center;
+}
+
+.logout-button {
+    background: transparent;
+    border: 1px solid var(--rose);
+    color: var(--muted);
+
+    padding: 8px 15px;
+
+    font: 11px Arial, sans-serif;
+    letter-spacing: 0.08em;
+
+    cursor: pointer;
+    border-radius: 4px;
+
+    transition: 0.3s ease;
+}
+
+.logout-button:hover {
+    background: var(--rose);
+    color: white;
+}
+
+
+/* =================================
+   LOGOUT CONFIRMATION POPUP
+================================= */
+
+.logout-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    background: rgba(73, 57, 47, 0.45);
+    backdrop-filter: blur(5px);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.logout-overlay.show {
+    display: flex;
+}
+
+.logout-card {
+    background: #fffaf3;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+
+    width: 100%;
+    max-width: 420px;
+
+    padding: 35px 25px;
+    text-align: center;
+
+    animation: logoutFade 0.4s ease;
+}
+
+.logout-heart {
+    color: var(--rose);
+    font-size: 40px;
+}
+
+.logout-card h2 {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 10px 0;
+}
+
+.logout-card p {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 15px;
+}
+
+.logout-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.logout-yes,
+.logout-no {
+    min-width: 100px;
+    padding: 12px 25px;
+
+    border: 1px solid var(--rose);
+    border-radius: 3px;
+
+    font: 11px Arial, sans-serif;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.logout-yes {
+    background: var(--rose);
+    color: white;
+}
+
+.logout-no {
+    background: transparent;
+    color: var(--muted);
+}
+
+.logout-yes:hover {
+    background: #896358;
+}
+
+.logout-no:hover {
+    background: #eee3d4;
+}
+
+@keyframes logoutFade {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* =================================
+   GENERAL SECTIONS
+================================= */
+
+section {
+    padding: 75px 0;
+    border-top: 1px solid var(--line);
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-head h2 {
+    font-size: 38px;
+    font-weight: 400;
+    margin: 7px 0;
+}
+
+.section-head p {
+    color: var(--muted);
+    font-style: italic;
+    margin: 0;
+}
+
+
+/* =================================
+   INTERACTIVE PHOTO GALLERY
+================================= */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.photo {
+    width: 100%;
+    min-width: 0;
+    min-height: 270px;
+
+    background: #e8ddcf;
+    border: 8px solid #fbf7f0;
+    box-shadow: 0 4px 16px #4a34221a;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    font-family: Georgia, serif;
+
+    padding: 0;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.photo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #4a342230;
+}
+
+.photo span {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 18px;
+    transition: opacity 0.6s ease;
+}
+
+.photo small {
+    display: block;
+    margin-top: 12px;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 0.15em;
+}
+
+
+/* HIDE PHOTOGRAPH BEFORE CLICK */
+
+.photo img {
+    display: none;
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* WHEN THE PHOTO IS REVEALED */
+
+.photo.revealed {
+    min-height: 0;
+    height: auto;
+    padding: 0;
+}
+
+
+/* DISPLAY ORIGINAL PHOTO RATIO */
+
+.photo.revealed img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    animation: photoReveal 0.8s ease;
+}
+
+
+/* HIDE WORDING WHEN OPENED */
+
+.photo.revealed span {
+    display: none;
+}
+
+
+/* SMOOTH PHOTO REVEAL ANIMATION */
+
+@keyframes photoReveal {
+
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+/* =================================
+   FULLSCREEN PHOTO VIEWER
+================================= */
+
+.photo-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+
+    background: rgba(30, 23, 18, 0.92);
+    backdrop-filter: blur(8px);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.photo-popup.show {
+    display: flex;
+    animation: popupFade 0.4s ease;
+}
+
+.photo-popup img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: min(90vw, 1000px);
+    max-height: 80vh;
+
+    object-fit: contain;
+    box-sizing: border-box;
+
+    border: 6px solid #fbf7f0;
+    box-shadow: 0 10px 40px #00000050;
+
+    animation: popupZoom 0.5s ease;
+}
+
+.photo-popup-caption {
+    color: #f5eee4;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.photo-popup-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+
+    background: transparent;
+    border: none;
+    color: #ffffff;
+
+    font-size: 36px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.photo-popup-close:hover {
+    color: #a77d70;
+}
+
+@keyframes popupFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popupZoom {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* MOBILE PHOTO VIEWER */
+
+@media (max-width: 650px) {
+
+    .photo-popup img {
+        max-width: 92vw;
+        max-height: 75vh;
+        border: 4px solid #fbf7f0;
+    }
+
+    .photo-popup-caption {
+        font-size: 15px;
+    }
+
+}
+
+/* =================================
+   RELATIONSHIP TIMELINE
+================================= */
+
+.timeline {
+    max-width: 680px;
+    margin: auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 18px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--line);
+}
+
+.moment {
+    position: relative;
+    padding: 0 0 35px 56px;
+}
+
+.moment::before {
+    content: "♥";
+    position: absolute;
+    left: 11px;
+    top: 0;
+    color: var(--rose);
+    font-size: 17px;
+}
+
+.moment time {
+    font: 10px Arial, sans-serif;
+    letter-spacing: 0.16em;
+    color: var(--rose);
+    text-transform: uppercase;
+}
+
+.moment h3 {
+    font-weight: 400;
+    font-size: 25px;
+    margin: 4px 0;
+}
+
+.moment p {
+    color: var(--muted);
+    margin: 0;
+}
+
+
+/* =================================
+   LETTER CARDS
+================================= */
+
+.letters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.letter-card {
+    background: #fbf7f0;
+    border: 1px solid var(--line);
+    padding: 30px;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+}
+
+.letter-symbol {
+    font-size: 35px;
+    color: var(--rose);
+    margin-bottom: 10px;
+}
+
+.letter-card h3 {
+    font-weight: 400;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.letter-card p {
+    color: var(--muted);
+    font-style: italic;
+    flex: 1;
+    margin: 0 0 20px;
+}
+
+.paper-card {
+    background: #fbf7f0;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: 35px;
+}
+
+#letter-content {
+    display: none;
+    max-width: 700px;
+    margin: 30px auto 0;
+    animation: rise 0.7s ease;
+}
+
+#letter-heading {
+    font-size: 32px;
+    font-weight: 400;
+}
+
+#letter-body {
+    white-space: pre-line;
+    line-height: 2;
+}
+
+
+/* =================================
+   INTERACTIVE ENVELOPE
+================================= */
+
+.envelope-area {
+    text-align: center;
+    padding: 15px 0 25px;
+}
+
+.envelope {
+    width: 260px;
+    max-width: 100%;
+    height: 170px;
+    margin: 25px auto 35px;
+    position: relative;
+    cursor: pointer;
+    perspective: 700px;
+    filter: drop-shadow(0 12px 12px #49392f20);
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: block;
+}
+
+.env-back {
+    position: absolute;
+    inset: 0;
+    background: #d7bda6;
+    border: 1px solid #b8957d;
+}
+
+.env-front {
+    position: absolute;
+    inset: 0;
+    background: #e5cdb7;
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+.env-flap {
+    position: absolute;
+    inset: 0;
+    background: #caa98d;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 64%
+    );
+    transform-origin: top;
+    transition: transform 0.8s;
+    z-index: 3;
+}
+
+.seal {
+    position: absolute;
+    z-index: 4;
+    left: calc(50% - 20px);
+    top: 72px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #9e665a;
+    color: #f8eee4;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.envelope.open .env-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.envelope-note {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fbf7f0;
+    border: 1px solid var(--line);
+    padding: 35px;
+    display: none;
+    box-shadow: var(--shadow);
+    animation: rise 0.8s ease;
+}
+
+.envelope-note.show {
+    display: block;
+}
+
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes rise {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 40px 0 55px;
+    color: var(--muted);
+    font-style: italic;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 650px) {
+
+    .nav {
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .navlinks {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .photo {
+        min-height: 190px;
+        border-width: 5px;
+    }
+
+    .photo span {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    .photo small {
+        font-size: 8px;
+    }
+
+    .letters {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+
+    .hero::before {
+        left: 2%;
+    }
+
+    .hero::after {
+        right: 3%;
+    }
+
+    .section-head h2 {
+        font-size: 30px;
+    }
+
+    .paper-card,
+    .envelope-note {
+        padding: 25px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+/* =================================
+   SONG SELECTION
+================================= */
+
+.song-selection {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+}
+
+.song-selection label {
+    display: block;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+#song-selector {
+    width: 100%;
+    padding: 10px;
+
+    background: var(--paper);
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+#song-selector:hover,
+#song-selector:focus {
+    border-color: var(--rose);
+}
+
+#song-selector option {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+/* =================================
+   NEXT & PREVIOUS MUSIC CONTROLS
+================================= */
+
+.music-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* PLAYBACK BUTTON ARRANGEMENT */
+
+.playback-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+}
+
+
+/* NEXT AND PREVIOUS BUTTONS */
+
+.track-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    color: var(--rose);
+
+    width: 32px;
+    height: 32px;
+
+    font-size: 23px;
+    padding: 0;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.track-button:hover {
+    color: var(--ink);
+    transform: scale(1.15);
+}
+
+
+/* PLAY AND PAUSE BUTTON */
+
+#music-button {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+}
+
+
+/* VOLUME CONTROLS */
+
+.volume-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+#volume-slider {
+    flex: 1;
+    min-width: 0;
+}
+
+</style>
+
+<!-- WEBSITE ANALYTICS -->
+
+<script defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "85eb5a93648341e08cddb44d12290274"}'>
+</script>
+
+</head>
+
+
+<body>
+
+<!-- =================================
+     BACKGROUND MUSIC
+================================= -->
+
+<audio id="background-music"
+       preload="none">
+</audio>
+
+
+<!-- MINI MUSIC PLAYER -->
+
+<div id="music-player">
+
+    <div id="music-panel">
+
+        <!-- CURRENT SONG TITLE -->
+
+        <div class="music-title">
+            La La Lost You
+        </div>
+
+
+        <!-- CURRENT ARTIST -->
+
+        <div class="music-artist">
+            NIKI · Acoustic
+        </div>
+
+
+        <!-- MUSIC CONTROLS -->
+
+    <div class="music-controls">
+
+    <!-- PLAYBACK CONTROLS -->
+
+    <div class="playback-controls">
+
+        <!-- PREVIOUS SONG -->
+
+        <button class="track-button"
+                onclick="previousSong()"
+                aria-label="Previous song">
+            &#9198;
+        </button>
+
+
+        <!-- PLAY / PAUSE -->
+
+        <button id="music-button"
+                onclick="toggleMusic()"
+                aria-label="Play music">
+            ▶
+        </button>
+
+
+        <!-- NEXT SONG -->
+
+        <button class="track-button"
+                onclick="nextSong()"
+                aria-label="Next song">
+            &#9197;
+        </button>
+
+    </div>
+
+
+    <!-- VOLUME CONTROLS -->
+
+    <div class="volume-controls">
+
+        <button id="mute-button"
+                onclick="toggleMute()"
+                aria-label="Mute music">
+            🔊
+        </button>
+
+        <input type="range"
+               id="volume-slider"
+               min="0"
+               max="100"
+               value="30"
+               aria-label="Music volume"
+               oninput="changeVolume(this.value)">
+
+        <span id="volume-value">30%</span>
+
+    </div>
+
+</div>
+
+
+        <!-- CHOOSE A SONG -->
+
+        <div class="song-selection">
+
+            <label for="song-selector">
+                CHOOSE A SONG
+            </label>
+
+            <select id="song-selector"
+                    onchange="selectSong(this.value)">
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <!-- FLOATING MUSIC BUTTON -->
+
+    <button id="music-expand"
+            onclick="toggleMusicPanel()"
+            aria-label="Open music controls"
+            aria-expanded="false">
+        ♫
+    </button>
+
+</div>
+<!-- =================================
+     PASSWORD ENTRANCE
+================================== -->
+
+<div id="gate">
+
+    <div class="gate-card">
+
+        <div class="eyebrow">
+            To My love, My Safe space, My Everything
+        </div>
+
+        <h1 class="script">
+           Memories of Us
+        </h1>
+
+        <div class="rule"></div>
+
+        <p>
+            A Date that we will always remember.
+        </p>
+
+        <form id="gate-form">
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Enter the password"
+                autocomplete="current-password"
+                aria-label="Password"
+                required
+            >
+
+            <button class="button" type="submit">
+                Open the pages
+            </button>
+
+        </form>
+
+        <div id="gate-error" role="status"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     MAIN WEBSITE
+================================== -->
+
+<div id="site">
+
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="wrap nav">
+
+        <a class="brand script" href="#home">
+            Memories of Us
+        </a>
+
+        <nav class="navlinks">
+
+            <a href="#home">HOME</a>
+
+            <a href="#memories">MEMORIES</a>
+
+            <a href="#timeline">OUR STORY</a>
+
+            <a href="#letters">LETTERS</a>
+
+            <a href="#envelope">FOR YOU</a>
+
+            <button
+                class="logout-button"
+                onclick="logout()"
+            >
+                LOGOUT
+            </button>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<main>
+
+<!-- =================================
+     LOGOUT CONFIRMATION POPUP
+================================== -->
+
+<div id="logout-popup" class="logout-overlay">
+
+    <div class="logout-card"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="logout-title">
+
+        <div class="logout-heart">♡</div>
+
+        <h2 class="script" id="logout-title">
+            Are you sure you want to leave?
+        </h2>
+
+        <div class="rule"></div>
+
+        <p>
+            These little memories will be here
+            whenever you return.
+        </p>
+
+        <div class="logout-actions">
+
+            <button
+                class="logout-yes"
+                onclick="confirmLogout()"
+            >
+                YES
+            </button>
+
+            <button
+                class="logout-no"
+                onclick="cancelLogout()"
+            >
+                NO
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =================================
+     HOMEPAGE
+================================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-inner">
+
+        <div class="eyebrow">
+            A collection of little things
+        </div>
+
+        <h1 class="script">
+            Memories of Us
+        </h1>
+
+        <div class="rule"></div>
+
+        <p class="sub">
+
+            A quiet corner for photographs,
+            familiar moments, and words
+            gathered with care.
+
+        </p>
+
+        <a class="button" href="#memories">
+            Explore our memories
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     INTERACTIVE PHOTO GALLERY
+
+     Change the wording and image
+     filenames in this section.
+================================== -->
+
+<section id="memories">
+
+    <div class="wrap">
+
+        <div class="section-head">
+
+            <div class="eyebrow">
+                The moments we keep
+            </div>
+
+            <h2 class="script">
+                Our little gallery
+            </h2>
+
+            <p>
+                Every photograph holds a memory.
+            </p>
+
+        </div>
+
+
+        <div class="gallery" id="gallery">
+
+
+            <!-- PHOTO NUMBER 1 -->
+
+            <button
+                class="photo"
+                onclick="revealPhoto(this)"
+                aria-pressed="false"
+            >
+
+                <span>
+                    A first photograph we took together
+                    <small>TAP TO REVEAL</small>
+                </span>
+
+                <img
+                    src="images/Image.jpg"
+                    alt="Our First Photobooth"
+                    loading="lazy"
+                >
+
+            </button>
+
+
+            <!-- PHOTO NUMBER 2 -->
+
+            <button
+                class="photo"
+                onclick="revealPhoto(this)"
+                aria-pressed="false"
+            >
+
+                <span>
+                    A place we remember
+                    <small>TAP TO REVEAL</small>
+                </span>
+
+                <img
+                    src="images/Image2.jpg"
+                    alt="Before I propose to you"
+                    loading="lazy"
+                >
+
+            </button>
+
+
+            <!-- PHOTO NUMBER 3 -->
+
+            <button
+                class="photo"
+                onclick="revealPhoto(this)"
+                aria-pressed="false"
+            >
+
+                <span>
+                    First time in your places
+                    <small>TAP TO REVEAL</small>
+                </span>
+
+                <img
+                    src="images/Image3.jpg"
+                    alt="Melaka conquered"
+                    loading="lazy"
+                >
+
+            </button>
+
+
+            <!-- PHOTO NUMBER 4 -->
+
+            <button
+                class="photo"
+                onclick="revealPhoto(this)"
+                aria-pressed="false"
+            >
+
+                <span>
+                    A day worth keeping
+                    <small>TAP TO REVEAL</small>
+                </span>
+
+                <img
+                    src="images/Image4.jpg"
+                    alt="My Birthday!!"
+                    loading="lazy"
+                >
+
+            </button>
+
+
+            <!-- PHOTO NUMBER 5 -->
+
+            <button
+                class="photo"
+                onclick="revealPhoto(this)"
+                aria-pressed="false"
+            >
+
+                <span>
+                    My Baby open house
+                    <small>TAP TO REVEAL</small>
+                </span>
+
+                <img
+                    src="images/Image5.jpg"
+                    alt="My first time at your house"
+                    loading="lazy"
+                >
+
+            </button>
+
+
+            <!-- PHOTO NUMBER 6 -->
+
+            <button
+                class="photo"
+                onclick="revealPhoto(this)"
+                aria-pressed="false"
+            >
+
+                <span>
+                    Baby special day
+                    <small>TAP TO REVEAL</small>
+                </span>
+
+                <img
+                    src="images/Image6.jpg"
+                    alt="My baby birthday!!"
+                    loading="lazy"
+                >
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     RELATIONSHIP TIMELINE
+
+     Change your dates and memories
+     in this section.
+================================== -->
+
+<section id="timeline">
+
+    <div class="wrap">
+
+        <div class="section-head">
+
+            <div class="eyebrow">
+                Chapter by chapter
+            </div>
+
+            <h2 class="script">
+                A little timeline
+            </h2>
+
+            <p>
+                Every story has its own chapters.
+            </p>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <!-- FIRST MEMORY -->
+
+            <article class="moment">
+
+                <time>15.11.2026</time>
+
+                <h3 class="script">
+                    Where the love began,
+                </h3>
+
+                <p>
+                    Pick you up at Bukit Jalil Golf & Country Resort,
+                    Then go to IOI City Mall and had our first ever photobooth session together.
+                    Which become our monthly commitment.
+                    Had dinner with you that day and sent you to TBS.
+                    You left baby fairy and that was the moments i know we will be together.
+                </p>
+
+            </article>
+
+
+            <!-- SECOND MEMORY -->
+
+            <article class="moment">
+
+                <time>29.11.2026</time>
+
+                <h3 class="script">
+                    Proposal day
+                </h3>
+
+                <p>
+                    Never going to forget how i proposed to you at the top of TRX park.
+                    I was so nervous because i never done it before, but i know you will say yes to me.
+                    It honestly the best day of my life, I learned how to be a man that day.
+                    We had fun, so much fun. We shopping, go aquaria KLCC and we do sylfam tiktok together.
+                </p>
+
+            </article>
+
+
+            <!-- THIRD MEMORY -->
+
+            <article class="moment">
+
+                <time>16.12.2026</time>
+
+                <h3 class="script">
+                    First Staycation together
+                </h3>
+
+                <p>
+                    Picked you up at the airport, you thought that i will just wait in the car but no im not someone who will do that.
+                    I still remember how you suprised you look at me at the arrival hall,
+                    Who would thought we will stay in Two different hotel during the staycation.
+                    It was fun exprience to do it with you sayang.
+                </p>
+
+            </article>
+
+
+            <!-- FOURTH MEMORY -->
+
+            <article class="moment">
+
+                <time>7.2.2026</time>
+
+                <h3 class="script">
+                    Celebrating my birthday
+                </h3>
+
+                <p>
+                    The best birthday i had, because i never celebrate like that before.
+                    Everything was special, from the gift, the staycation, the dinner and the activities we did together.
+                    I will never forget this remarkable day.
+                    I love you sayang, thank you for making it special.
+                </p>
+
+            </article>
+
+
+            <!-- FIFTH MEMORY -->
+
+            <article class="moment">
+
+                <time>15.5.2026</time>
+
+                <h3 class="script">
+                    My Love Birthday
+                </h3>
+
+                <p>
+                    Another special day for you sayang, your birthday. At first, i thought im not doing good enough for your birthday like how we celebrate my birthday,
+                    But honestly seeing you smile for the whole day, i know you enjoyed it so much sayang.
+                    You deserve the best birthday ever, and i hope i did it that day.
+                </p>
+
+            </article>
+
+            <!-- SIXTH MEMORY -->
+
+            <article class="moment">
+
+                <time>6.12.2026</time>
+
+                <h3 class="script">
+                    Not a goodbye, but a see you later
+                </h3>
+
+                <p>
+                   It's very emotional day for both of us. Since you came in the car, you started cry when reading my diary.
+                   I was emotional when seeing you crying. I never know what your feedback about that notes, but i do hope you understand how much i want you back sayang.
+                   Saying goodbye to you is the hardest thing i ever done in my life, but i want you to know that it's not a goodbye, but a see you later. 
+                   I will wait for you sayang, no matter how long it takes. No matter how hard it is. Because i want to be part of your life, i want married you sayang. 
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FULLSCREEN PHOTO VIEWER -->
+
+<div id="photo-popup"
+     class="photo-popup"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Photo viewer">
+
+    <button
+        class="photo-popup-close"
+        onclick="closePhoto()"
+        aria-label="Close photograph">
+        &times;
+    </button>
+
+    <img id="popup-image" alt="Memory photograph">
+
+    <div
+        id="popup-caption"
+        class="photo-popup-caption">
+    </div>
+
+</div>
+
+<!-- =================================
+     LETTERS SECTION
+================================== -->
+
+<section id="letters">
+
+    <div class="wrap">
+
+        <div class="section-head">
+
+            <div class="eyebrow">
+                Words on paper
+            </div>
+
+            <h2 class="script">
+                Letters for you
+            </h2>
+
+            <p>
+                Choose a letter to unfold it.
+            </p>
+
+        </div>
+
+
+        <div class="letters">
+
+
+            <!-- LETTER 1 -->
+
+            <article class="letter-card">
+
+                <div class="letter-symbol">✉</div>
+
+                <div class="eyebrow">
+                    Letter no. 01
+                </div>
+
+                <h3 class="script">
+                    A note of gratitude
+                </h3>
+
+                <p>
+                    For the moments and the little things.
+                </p>
+
+                <button
+                    class="button letter-open"
+                    data-letter="gratitude"
+                >
+                    Unfold this letter
+                </button>
+
+            </article>
+
+
+            <!-- LETTER 2 -->
+
+            <article class="letter-card">
+
+                <div class="letter-symbol">✉</div>
+
+                <div class="eyebrow">
+                    Letter no. 02
+                </div>
+
+                <h3 class="script">
+                    What I have learned
+                </h3>
+
+                <p>
+                    A few reflections, written with care.
+                </p>
+
+                <button
+                    class="button letter-open"
+                    data-letter="learned"
+                >
+                    Unfold this letter
+                </button>
+
+            </article>
+
+
+            <!-- LETTER 3 -->
+
+            <article class="letter-card">
+
+                <div class="letter-symbol">✉</div>
+
+                <div class="eyebrow">
+                    Letter no. 03
+                </div>
+
+                <h3 class="script">
+                    Things I never said
+                </h3>
+
+                <p>
+                    Words that were left unwritten.
+                </p>
+
+                <button
+                    class="button letter-open"
+                    data-letter="unsaid"
+                >
+                    Unfold this letter
+                </button>
+
+            </article>
+
+
+            <!-- LETTER 4 -->
+
+            <article class="letter-card">
+
+                <div class="letter-symbol">✉</div>
+
+                <div class="eyebrow">
+                    Letter no. 04
+                </div>
+
+                <h3 class="script">
+                    A little wish
+                </h3>
+
+                <p>
+                    A few good wishes for the future.
+                </p>
+
+                <button
+                    class="button letter-open"
+                    data-letter="future"
+                >
+                    Unfold this letter
+                </button>
+
+            </article>
+
+
+        </div>
+
+
+        <!-- LETTER DISPLAY -->
+
+        <article class="paper-card" id="letter-content">
+
+            <div class="eyebrow" id="letter-kicker">
+                A letter
+            </div>
+
+            <h3 class="script" id="letter-heading"></h3>
+
+            <div class="rule"></div>
+
+            <p id="letter-body"></p>
+
+            <button class="button" id="close-letter">
+                Fold the letter
+            </button>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+     INTERACTIVE ENVELOPE
+================================== -->
+
+<section id="envelope">
+
+    <div class="wrap">
+
+        <div class="section-head">
+
+            <div class="eyebrow">
+                A note tucked away
+            </div>
+
+            <h2 class="script">
+                One more page
+            </h2>
+
+            <p>
+                When you're ready, open the envelope.
+            </p>
+
+        </div>
+
+
+        <div class="envelope-area">
+
+
+            <button
+                class="envelope"
+                id="envelope-button"
+                aria-label="Open the envelope"
+                aria-expanded="false"
+            >
+
+                <span class="env-back"></span>
+
+                <span class="env-front"></span>
+
+                <span class="env-flap"></span>
+
+                <span class="seal">♥</span>
+
+            </button>
+
+
+            <div class="envelope-note" id="envelope-note">
+
+                <div class="eyebrow">
+                    A final little note
+                </div>
+
+                <h3
+                    class="script"
+                    style="font-size:32px; font-weight:400;"
+                >
+                    Dear My Lovely Humaira,
+                </h3>
+
+                <div class="rule"></div>
+
+                <p>
+                    Thank you for all the love you poured into our relationship.
+                </p>
+
+                <p>
+                    I think i couldn't let you go, even the world says that i need to let you go.
+                    You just grown into my skin, and i will always live with it.
+                    I'm choosing not to give up, because i want to fight for you,
+                    No matter how hard it is, you are worth it to fight for.
+
+                </p>
+
+                <p>
+                   I don't know what future holds for us, but if i had to choose one person
+                   to spend the rest of my life with, i'd choose you without a doubt.
+                   Because this hearts only want you for the rest of my life sayang.
+                </p>
+
+                <p>
+                    I know that we have our own struggles, but i hope we can overcome it together.
+                    I hope we meet again in the future with a better version of ourselves,
+                    Because our time together is not over yet.
+                </p>
+
+                <p>
+                    Please drop me a message after you read this, let's just have talk.
+                    I love you sayang.
+
+                <p class="script" style="font-size:24px;">
+
+                    With care,<br>
+
+                    Ukyle
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =================================
+     FOOTER
+================================== -->
+
+<footer>
+
+    <div class="wrap">
+
+        <div class="script" style="font-size:25px;">
+            Let's create some beautiful memories again in the future.
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="eyebrow">
+            A little place for you
+        </div>
+
+    </div>
+
+</footer>
+
+
+</div>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================== -->
+
+<script>
+
+
+// =================================
+// CHANGE YOUR PASSWORD HERE
+// This is a visual lock only.
+// =================================
+
+const SITE_PASSWORD = "291125";
+
+
+// =================================
+// PASSWORD FUNCTION
+// =================================
+
+const gate = document.getElementById("gate");
+
+const site = document.getElementById("site");
+
+
+document
+    .getElementById("gate-form")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const password = document
+            .getElementById("password")
+            .value;
+
+        if (password === SITE_PASSWORD) {
+
+            gate.style.display = "none";
+
+            site.style.display = "block";
+
+            window.scrollTo(0, 0);
+
+              // START BACKGROUND MUSIC
+            startMusic();
+        } else {
+
+            document
+                .getElementById("gate-error")
+                .textContent =
+                    "That password doesn't match. Try again.";
+
+        }
+
+    });
+
+
+
+/* =================================
+   BACKGROUND MUSIC FUNCTION
+================================= */
+
+const backgroundMusic =
+    document.getElementById("background-music");
+
+const musicButton =
+    document.getElementById("music-button");
+
+const musicPlayer =
+    document.getElementById("music-player");
+
+const musicExpand =
+    document.getElementById("music-expand");
+
+const volumeSlider =
+    document.getElementById("volume-slider");
+
+const songSelector =
+    document.getElementById("song-selector");
+
+const musicPanel =
+    document.getElementById("music-panel");
+
+
+// DEFAULT MUSIC VOLUME
+
+backgroundMusic.volume = 0.3;
+
+
+// =================================
+// CUSTOMISE YOUR PLAYLIST HERE
+// =================================
+
+const playlist = [
+
+    {
+        title: "La La Lost You",
+        artist: "NIKI",
+        src: "music/NIKI - La La Lost You (Live) _ Acoustic Sessions.mp3"
+    },
+
+    {
+        title: "honeybee",
+        artist: "Olivia Rodrigo",
+        src: "music/Olivia Rodrigo - honeybee (Lyric Video).mp3"
+    },
+
+    {
+        title: "You'll Be In My Heart",
+        artist: "NIKI",
+        src: "music/NIKI - You'll Be In My Heart (Lyrics).mp3"
+    },
+
+    {
+        title: "Lover",
+        artist: "Taylor Swift Feat. Shawn Mendes",
+        src: "music/Taylor Swift - Lover Remix Feat. Shawn Mendes (Lyric Video).mp3"
+    },
+    
+    {
+        title: "The Night We Met",
+        artist: "Lord Huron",
+        src: "music/Lord Huron - The Night We Met (Lyrics).mp3"
+    }
+];
+
+let currentSong = 0;
+
+
+// =================================
+// GENERATE SONG DROPDOWN
+// =================================
+
+playlist.forEach(function(song, index) {
+
+    const option = document.createElement("option");
+
+    option.value = index;
+
+    option.textContent =
+        song.title + " - " + song.artist;
+
+    songSelector.appendChild(option);
+
+});
+
+
+// =================================
+// LOAD SELECTED SONG
+// =================================
+
+function loadSong(index) {
+
+    currentSong = index;
+
+    backgroundMusic.src =
+        playlist[index].src;
+
+    document.querySelector(".music-title")
+        .textContent = playlist[index].title;
+
+    document.querySelector(".music-artist")
+        .textContent = playlist[index].artist;
+
+    songSelector.value = String(index);
+
+}
+
+
+// =================================
+// START MUSIC AFTER LOGIN
+// =================================
+
+function startMusic() {
+
+    musicPlayer.style.display = "block";
+
+    backgroundMusic.play().catch((error) => {
+
+        console.log("Music playback failed:", error);
+
+        musicButton.textContent = "▶";
+        musicButton.setAttribute(
+            "aria-label",
+            "Play music"
+        );
+
+    });
+
+}
+
+
+// =================================
+// SELECT A SONG
+// =================================
+
+function selectSong(index) {
+
+    const selectedIndex = Number(index);
+
+    if (
+        selectedIndex >= 0 &&
+        selectedIndex < playlist.length
+    ) {
+
+        loadSong(selectedIndex);
+
+        startMusic();
+
+    }
+
+}
+
+
+// =================================
+// PLAY NEXT SONG
+// =================================
+
+function nextSong() {
+
+    currentSong =
+        (currentSong + 1) % playlist.length;
+
+    loadSong(currentSong);
+
+    startMusic();
+
+}
+
+
+// =================================
+// PLAY PREVIOUS SONG
+// =================================
+
+function previousSong() {
+
+    currentSong =
+        (currentSong - 1 + playlist.length)
+        % playlist.length;
+
+    loadSong(currentSong);
+
+    startMusic();
+
+}
+
+
+// =================================
+// AUTOMATIC NEXT SONG
+// =================================
+
+backgroundMusic.addEventListener(
+    "ended",
+    nextSong
+);
+
+
+// =================================
+// PLAY AND PAUSE
+// =================================
+
+function toggleMusic() {
+
+    if (backgroundMusic.paused) {
+
+        startMusic();
+
+    } else {
+
+        backgroundMusic.pause();
+
+    }
+
+}
+
+
+// =================================
+// OPEN AND CLOSE MUSIC PANEL
+// =================================
+
+function toggleMusicPanel() {
+
+    const isOpen =
+        musicPanel.classList.toggle("show");
+
+    musicExpand.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    musicExpand.setAttribute(
+        "aria-label",
+        isOpen
+            ? "Close music controls"
+            : "Open music controls"
+    );
+
+}
+
+
+// =================================
+// CHANGE VOLUME
+// =================================
+
+function changeVolume(value) {
+
+    backgroundMusic.volume =
+        Number(value) / 100;
+
+    backgroundMusic.muted = false;
+
+    updateVolumeDisplay();
+
+}
+
+
+// =================================
+// MUTE AND UNMUTE
+// =================================
+
+function toggleMute() {
+
+    backgroundMusic.muted =
+        !backgroundMusic.muted;
+
+    updateVolumeDisplay();
+
+}
+
+
+// =================================
+// UPDATE VOLUME DISPLAY
+// =================================
+
+function updateVolumeDisplay() {
+
+    const volume = backgroundMusic.muted
+        ? 0
+        : Math.round(backgroundMusic.volume * 100);
+
+    volumeSlider.value = volume;
+
+    document.getElementById("volume-value")
+        .textContent = volume + "%";
+
+    const muteButton =
+        document.getElementById("mute-button");
+
+    muteButton.textContent =
+        volume === 0 ? "🔇" : "🔊";
+
+    muteButton.setAttribute(
+        "aria-label",
+        backgroundMusic.muted
+            ? "Unmute music"
+            : "Mute music"
+    );
+
+}
+
+
+// =================================
+// UPDATE PLAYING ICON
+// =================================
+
+backgroundMusic.addEventListener("play", () => {
+
+    musicButton.textContent = "❚❚";
+
+    musicButton.setAttribute(
+        "aria-label",
+        "Pause music"
+    );
+
+    musicExpand.classList.add("playing");
+
+});
+
+
+// =================================
+// UPDATE PAUSED ICON
+// =================================
+
+backgroundMusic.addEventListener("pause", () => {
+
+    musicButton.textContent = "▶";
+
+    musicButton.setAttribute(
+        "aria-label",
+        "Play music"
+    );
+
+    musicExpand.classList.remove("playing");
+
+});
+
+
+// =================================
+// SYNCHRONISE VOLUME
+// =================================
+
+backgroundMusic.addEventListener(
+    "volumechange",
+    updateVolumeDisplay
+);
+
+
+// =================================
+// INITIALISE MUSIC PLAYER
+// =================================
+
+loadSong(0);
+
+updateVolumeDisplay();
+
+
+/* =================================
+   FULLSCREEN PHOTO FUNCTION
+================================= */
+
+function revealPhoto(element) {
+
+    const image = element.querySelector("img");
+    const popup = document.getElementById("photo-popup");
+
+    const popupImage =
+        document.getElementById("popup-image");
+
+    const popupCaption =
+        document.getElementById("popup-caption");
+
+    popupImage.src = image.src;
+    popupImage.alt = image.alt;
+
+    popupCaption.textContent = image.alt;
+
+    popup.classList.add("show");
+
+    document.body.style.overflow = "hidden";
+
+    popup.querySelector("button").focus();
+}
+
+
+/* CLOSE PHOTO VIEWER */
+
+function closePhoto() {
+
+    document.getElementById("photo-popup")
+        .classList.remove("show");
+
+    document.body.style.overflow = "";
+
+}
+
+
+/* CLICK OUTSIDE TO CLOSE */
+
+document.getElementById("photo-popup")
+    .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+            closePhoto();
+        }
+
+    });
+
+
+/* PRESS ESC TO CLOSE */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closePhoto();
+    }
+
+});
+
+
+// =================================
+// CUSTOMISE YOUR LETTERS HERE
+// =================================
+
+const letters = {
+
+
+    gratitude: {
+
+        kicker: "Letter no. 01",
+
+        heading: "A note of gratitude",
+
+        body: `Dear Humaira sayang,
+
+Thank you for the moments that made
+ordinary days feel a little brighter.
+
+I am grateful for the conversations,
+the laughter, and the small details
+that became memories.
+
+I hope life brings you peace
+and happiness.
+
+With care,
+Aniq`
+
+    },
+
+
+    learned: {
+
+        kicker: "Letter no. 02",
+
+        heading: "What I have learned",
+
+        body: `Dear Baby Humaira,
+
+Time has given me space to reflect
+and understand things more honestly.
+
+I cannot rewrite the past, but I can
+take responsibility for my actions
+and carry those lessons forward.
+
+I will keep learning and growing
+as for now. Once time is ready, 
+I hope we can meet again
+because our story is not over yet.
+
+With care,
+Aniq`
+
+    },
+
+
+    unsaid: {
+
+        kicker: "Letter no. 03",
+
+        heading: "Things I never said",
+
+        body: `Dear Love Humaira,
+
+I wish I had told you more often how much you meant to me.
+I wish I had understood your heart before I hurt it.
+
+There were little things about you that I cherished but rarely expressed.
+I regret the moments when my actions failed to reflect my love.
+
+Even now, your name remains somewhere in my prayers.
+I hope that life treats you gently, wherever it takes you.
+And if Allah ever allows our paths to cross again, I hope you meet a better version of me.
+
+With care,
+Aniq`
+
+    },
+
+
+    future: {
+
+        kicker: "Letter no. 04",
+
+        heading: "A little wish",
+
+        body: `Dear My Fairy Baby Humaira,
+
+You were the painter of my life,
+filling my world with colours I never knew existed.
+Let's paint our future together, 
+with love and understanding as our palette.
+
+No matter how many storms we face, No matter how many times we fall.
+Let's hold hands and walk through it together, because I want to be with you for the rest of my life.
+
+Sincerely,
+love`
+
+    }
+
+
+};
+
+
+// =================================
+// LOGOUT CONFIRMATION FUNCTION
+// =================================
+
+// Show confirmation popup
+
+function logout() {
+
+    document.getElementById("logout-popup")
+        .classList.add("show");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+// YES - Confirm logout
+
+function confirmLogout() {
+
+    window.location.reload();
+
+}
+
+
+// NO - Cancel logout
+
+function cancelLogout() {
+
+    document.getElementById("logout-popup")
+        .classList.remove("show");
+
+    document.body.style.overflow = "";
+
+}
+
+
+// Close popup when pressing Escape
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        cancelLogout();
+
+    }
+
+});
+
+
+// Close popup when clicking outside the box
+
+document.getElementById("logout-popup")
+    .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+
+            cancelLogout();
+
+        }
+
+    });
+
+// =================================
+// OPEN LETTER FUNCTION
+// =================================
+
+const letterContent =
+    document.getElementById("letter-content");
+
+
+document
+    .querySelectorAll(".letter-open")
+    .forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            const letter =
+                letters[button.dataset.letter];
+
+            document
+                .getElementById("letter-kicker")
+                .textContent = letter.kicker;
+
+            document
+                .getElementById("letter-heading")
+                .textContent = letter.heading;
+
+            document
+                .getElementById("letter-body")
+                .textContent = letter.body;
+
+            letterContent.style.display = "block";
+
+            letterContent.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "center"
+
+            });
+
+        });
+
+    });
+
+
+// =================================
+// CLOSE LETTER FUNCTION
+// =================================
+
+document
+    .getElementById("close-letter")
+    .addEventListener("click", function() {
+
+        letterContent.style.display = "none";
+
+    });
+
+
+
+// =================================
+// OPEN & CLOSE ENVELOPE FUNCTION
+// =================================
+
+const envelope =
+    document.getElementById("envelope-button");
+
+const envelopeNote =
+    document.getElementById("envelope-note");
+
+let envelopeTimer;
+
+envelope.addEventListener("click", function() {
+
+    const isOpen = envelope.classList.toggle("open");
+
+    clearTimeout(envelopeTimer);
+
+    envelope.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    if (isOpen) {
+
+        // OPEN ENVELOPE & SHOW LETTER
+
+        envelopeTimer = setTimeout(function() {
+
+            envelopeNote.classList.add("show");
+
+        }, 700);
+
+    } else {
+
+        // CLOSE ENVELOPE & HIDE LETTER
+
+        envelopeNote.classList.remove("show");
+
+    }
+
+});
+
+
+
+</script>
+
+</body>
+
+</html>
