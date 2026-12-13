@@ -87,6 +87,7 @@ body {
 }
 
 
+
 /* =================================
    MINI BACKGROUND MUSIC PLAYER
 ================================= */
@@ -119,6 +120,9 @@ body {
     display: block;
 }
 
+
+/* SONG TITLE AND ARTIST */
+
 .music-title {
     font-family: Georgia, serif;
     font-style: italic;
@@ -131,6 +135,9 @@ body {
     color: var(--muted);
     margin-bottom: 15px;
 }
+
+
+/* MUSIC CONTROLS */
 
 .music-controls {
     display: flex;
@@ -145,10 +152,14 @@ body {
     color: var(--rose);
     border: 1px solid var(--rose);
     border-radius: 50%;
+
     cursor: pointer;
     transition: 0.3s ease;
     flex-shrink: 0;
 }
+
+
+/* PLAY AND PAUSE BUTTON */
 
 #music-button {
     display: flex;
@@ -160,24 +171,33 @@ body {
 
     font-size: 18px;
     line-height: 1;
-
     padding: 0;
 }
+
+
+/* MUTE BUTTON */
 
 #mute-button {
     width: 30px;
     height: 30px;
-    font-size: 12px;
+    font-size: 15px;
     border: none;
+    padding: 0;
 }
+
+
+/* FLOATING MUSIC BUTTON */
 
 #music-expand {
     display: block;
     margin-left: auto;
+
     width: 48px;
     height: 48px;
+
     font-size: 24px;
     background: var(--paper);
+
     box-shadow: 0 4px 15px #4a342220;
 }
 
@@ -187,10 +207,14 @@ body {
     color: white;
 }
 
+
+/* VOLUME SLIDER */
+
 #volume-slider {
     width: 100%;
     min-width: 0;
     height: 4px;
+
     accent-color: var(--rose);
     cursor: pointer;
 }
@@ -201,11 +225,64 @@ body {
     min-width: 30px;
 }
 
+
+/* SONG SELECTION DROPDOWN */
+
+.song-selection {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+}
+
+.song-selection label {
+    display: block;
+
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2px;
+
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+#song-selector {
+    display: block;
+
+    width: 100%;
+    padding: 10px;
+
+    background: var(--paper);
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+#song-selector:hover,
+#song-selector:focus {
+    border-color: var(--rose);
+}
+
+#song-selector option {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+
+/* PLAYING ANIMATION */
+
 #music-expand.playing {
     animation: musicPulse 2s infinite;
 }
 
 @keyframes musicPulse {
+
     0%, 100% {
         box-shadow: 0 0 0 0 #a77d7040;
     }
@@ -214,7 +291,27 @@ body {
         box-shadow: 0 0 0 8px #a77d7000;
     }
 
+}
 
+
+/* MOBILE MUSIC PLAYER */
+
+@media (max-width: 650px) {
+
+    #music-player {
+        bottom: 15px;
+        right: 15px;
+    }
+
+    #music-panel {
+        width: 270px;
+        max-width: calc(100vw - 30px);
+    }
+
+    #music-expand {
+        width: 44px;
+        height: 44px;
+    }
 }
 
 /* =================================
@@ -1094,6 +1191,124 @@ footer {
     }
 
 }
+/* =================================
+   SONG SELECTION
+================================= */
+
+.song-selection {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+}
+
+.song-selection label {
+    display: block;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+#song-selector {
+    width: 100%;
+    padding: 10px;
+
+    background: var(--paper);
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: 0.3s ease;
+}
+
+#song-selector:hover,
+#song-selector:focus {
+    border-color: var(--rose);
+}
+
+#song-selector option {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+/* =================================
+   NEXT & PREVIOUS MUSIC CONTROLS
+================================= */
+
+.music-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* PLAYBACK BUTTON ARRANGEMENT */
+
+.playback-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+}
+
+
+/* NEXT AND PREVIOUS BUTTONS */
+
+.track-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    color: var(--rose);
+
+    width: 32px;
+    height: 32px;
+
+    font-size: 23px;
+    padding: 0;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.track-button:hover {
+    color: var(--ink);
+    transform: scale(1.15);
+}
+
+
+/* PLAY AND PAUSE BUTTON */
+
+#music-button {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+}
+
+
+/* VOLUME CONTROLS */
+
+.volume-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+#volume-slider {
+    flex: 1;
+    min-width: 0;
+}
 
 </style>
 
@@ -1103,12 +1318,13 @@ footer {
 <body>
 
 <!-- =================================
-   BACKGROUND MUSIC
+     BACKGROUND MUSIC
 ================================= -->
 
-<audio id="background-music" loop preload="none">
-    <source src="music/NIKI - La La Lost You (Live) _ Acoustic Sessions.mp3" type="audio/mpeg">
+<audio id="background-music"
+       preload="none">
 </audio>
+
 
 <!-- MINI MUSIC PLAYER -->
 
@@ -1116,45 +1332,105 @@ footer {
 
     <div id="music-panel">
 
+        <!-- CURRENT SONG TITLE -->
+
         <div class="music-title">
             La La Lost You
         </div>
+
+
+        <!-- CURRENT ARTIST -->
 
         <div class="music-artist">
             NIKI · Acoustic
         </div>
 
-        <div class="music-controls">
 
-            <button id="music-button"
-                    onclick="toggleMusic()"
-                    aria-label="Play music">
-        ▶
-            </button>
+        <!-- MUSIC CONTROLS -->
 
-            <button id="mute-button"
-                    onclick="toggleMute()"
-                    aria-label="Mute or unmute">
-                🔊
-            </button>
+    <div class="music-controls">
 
-            <input type="range"
-                    id="volume-slider"
-                    min="0"
-                    max="100"
-                    value="30"
-                    aria-label="Music volume"
-                    oninput="changeVolume(this.value)">
+    <!-- PLAYBACK CONTROLS -->
 
-            <span id="volume-value">30%</span>
+    <div class="playback-controls">
+
+        <!-- PREVIOUS SONG -->
+
+        <button class="track-button"
+                onclick="previousSong()"
+                aria-label="Previous song">
+            &#9198;
+        </button>
+
+
+        <!-- PLAY / PAUSE -->
+
+        <button id="music-button"
+                onclick="toggleMusic()"
+                aria-label="Play music">
+            ▶
+        </button>
+
+
+        <!-- NEXT SONG -->
+
+        <button class="track-button"
+                onclick="nextSong()"
+                aria-label="Next song">
+            &#9197;
+        </button>
+
+    </div>
+
+
+    <!-- VOLUME CONTROLS -->
+
+    <div class="volume-controls">
+
+        <button id="mute-button"
+                onclick="toggleMute()"
+                aria-label="Mute music">
+            🔊
+        </button>
+
+        <input type="range"
+               id="volume-slider"
+               min="0"
+               max="100"
+               value="30"
+               aria-label="Music volume"
+               oninput="changeVolume(this.value)">
+
+        <span id="volume-value">30%</span>
+
+    </div>
+
+</div>
+
+
+        <!-- CHOOSE A SONG -->
+
+        <div class="song-selection">
+
+            <label for="song-selector">
+                CHOOSE A SONG
+            </label>
+
+            <select id="song-selector"
+                    onchange="selectSong(this.value)">
+            </select>
 
         </div>
 
     </div>
 
+
+    <!-- FLOATING MUSIC BUTTON -->
+
     <button id="music-expand"
             onclick="toggleMusicPanel()"
-            aria-label="Open music controls">
+            aria-label="Open music controls"
+            aria-expanded="false">
         ♫
     </button>
 
@@ -1168,7 +1444,7 @@ footer {
     <div class="gate-card">
 
         <div class="eyebrow">
-            A private little corner
+            To My love, My Safe space, My Everything
         </div>
 
         <h1 class="script">
@@ -1371,13 +1647,13 @@ footer {
             >
 
                 <span>
-                    A favourite photograph
+                    A first photograph we took together
                     <small>TAP TO REVEAL</small>
                 </span>
 
                 <img
-                    src="images/075NAZHAN8868.jpg"
-                    alt="A favourite photograph"
+                    src="images/Image.jpg"
+                    alt="Our First Photobooth"
                     loading="lazy"
                 >
 
@@ -1398,8 +1674,8 @@ footer {
                 </span>
 
                 <img
-                    src="images/2.png"
-                    alt="A place we remember"
+                    src="images/Image2.jpg"
+                    alt="Before I propose to you"
                     loading="lazy"
                 >
 
@@ -1415,13 +1691,13 @@ footer {
             >
 
                 <span>
-                    A little everyday moment
+                    First time in your places
                     <small>TAP TO REVEAL</small>
                 </span>
 
                 <img
-                    src="images/photo3.jpg"
-                    alt="An everyday moment"
+                    src="images/Image3.jpg"
+                    alt="Melaka conquered"
                     loading="lazy"
                 >
 
@@ -1442,8 +1718,8 @@ footer {
                 </span>
 
                 <img
-                    src="images/photo4.jpg"
-                    alt="A memorable day"
+                    src="images/Image4.jpg"
+                    alt="My Birthday!!"
                     loading="lazy"
                 >
 
@@ -1459,13 +1735,13 @@ footer {
             >
 
                 <span>
-                    Something that makes you smile
+                    My Baby open house
                     <small>TAP TO REVEAL</small>
                 </span>
 
                 <img
-                    src="images/photo5.jpg"
-                    alt="A happy memory"
+                    src="images/Image5.jpg"
+                    alt="My first time at your house"
                     loading="lazy"
                 >
 
@@ -1481,13 +1757,13 @@ footer {
             >
 
                 <span>
-                    One more memory
+                    Baby special day
                     <small>TAP TO REVEAL</small>
                 </span>
 
                 <img
-                    src="images/photo6.jpg"
-                    alt="One more memory"
+                    src="images/Image6.jpg"
+                    alt="My baby birthday!!"
                     loading="lazy"
                 >
 
@@ -1536,14 +1812,18 @@ footer {
 
             <article class="moment">
 
-                <time>Insert date here</time>
+                <time>15.11.2026</time>
 
                 <h3 class="script">
-                    Where it began
+                    Where the love began,
                 </h3>
 
                 <p>
-                    Write about how you first met here.
+                    Pick you up at Bukit Jalil Golf & Country Resort,
+                    Then go to IOI City Mall and had our first ever photobooth session together.
+                    Which become our monthly commitment.
+                    Had dinner with you that day and sent you to TBS.
+                    You left baby fairy and that was the moments i know we will be together.
                 </p>
 
             </article>
@@ -1553,14 +1833,17 @@ footer {
 
             <article class="moment">
 
-                <time>Insert date here</time>
+                <time>29.11.2026</time>
 
                 <h3 class="script">
-                    Our first date
+                    Proposal day
                 </h3>
 
                 <p>
-                    Write about your first date here.
+                    Never going to forget how i proposed to you at the top of TRX park.
+                    I was so nervous because i never done it before, but i know you will say yes to me.
+                    It honestly the best day of my life, I learned how to be a man that day.
+                    We had fun, so much fun. We shopping, go aquaria KLCC and we do sylfam tiktok together.
                 </p>
 
             </article>
@@ -1570,15 +1853,17 @@ footer {
 
             <article class="moment">
 
-                <time>Insert date here</time>
+                <time>16.12.2026</time>
 
                 <h3 class="script">
-                    The little things
+                    First Staycation together
                 </h3>
 
                 <p>
-                    Write about your favourite
-                    little moments together.
+                    Picked you up at the airport, you thought that i will just wait in the car but no im not someone who will do that.
+                    I still remember how you suprised you look at me at the arrival hall,
+                    Who would thought we will stay in Two different hotel during the staycation.
+                    It was fun exprience to do it with you sayang.
                 </p>
 
             </article>
@@ -1588,14 +1873,17 @@ footer {
 
             <article class="moment">
 
-                <time>Insert date here</time>
+                <time>7.2.2026</time>
 
                 <h3 class="script">
-                    A day to remember
+                    Celebrating my birthday
                 </h3>
 
                 <p>
-                    Write about a special memory here.
+                    The best birthday i had, because i never celebrate like that before.
+                    Everything was special, from the gift, the staycation, the dinner and the activities we did together.
+                    I will never forget this remarkable day.
+                    I love you sayang, thank you for making it special.
                 </p>
 
             </article>
@@ -1605,19 +1893,38 @@ footer {
 
             <article class="moment">
 
-                <time>Today</time>
+                <time>15.5.2026</time>
 
                 <h3 class="script">
-                    With gratitude
+                    My Love Birthday
                 </h3>
 
                 <p>
-                    Some experiences teach us things
-                    that we carry throughout our lives.
+                    Another special day for you sayang, your birthday. At first, i thought im not doing good enough for your birthday like how we celebrate my birthday,
+                    But honestly seeing you smile for the whole day, i know you enjoyed it so much sayang.
+                    You deserve the best birthday ever, and i hope i did it that day.
                 </p>
 
             </article>
 
+            <!-- SIXTH MEMORY -->
+
+            <article class="moment">
+
+                <time>6.12.2026</time>
+
+                <h3 class="script">
+                    Not a goodbye, but a see you later
+                </h3>
+
+                <p>
+                   It's very emotional day for both of us. Since you came in the car, you started cry when reading my diary.
+                   I was emotional when seeing you crying. I never know what your feedback about that notes, but i do hope you understand how much i want you back sayang.
+                   Saying goodbye to you is the hardest thing i ever done in my life, but i want you to know that it's not a goodbye, but a see you later. 
+                   I will wait for you sayang, no matter how long it takes. No matter how hard it is. Because i want to be part of your life, i want married you sayang. 
+                </p>
+
+            </article>
 
         </div>
 
@@ -1873,37 +2180,44 @@ footer {
                     class="script"
                     style="font-size:32px; font-weight:400;"
                 >
-                    Dear You,
+                    Dear My Lovely Humaira,
                 </h3>
 
                 <div class="rule"></div>
 
                 <p>
-                    Thank you for being part of my story.
+                    Thank you for all the love you poured into our relationship.
                 </p>
 
                 <p>
-                    Whatever the future holds, I am grateful
-                    for the memories and the lessons that
-                    came with them.
+                    I think i couldn't let you go, even the world says that i need to let you go.
+                    You just grown into my skin, and i will always live with it.
+                    I'm choosing not to give up, because i want to fight for you,
+                    No matter how hard it is, you are worth it to fight for.
+
                 </p>
 
                 <p>
-                    I hope life brings you gentleness,
-                    happiness, and all the good things
-                    you deserve.
+                   I don't know what future holds for us, but if i had to choose one person
+                   to spend the rest of my life with, i'd choose you without a doubt.
+                   Because this hearts only want you for the rest of my life sayang.
                 </p>
 
                 <p>
-                    There is no need to reply.
-                    These words come with no expectations.
+                    I know that we have our own struggles, but i hope we can overcome it together.
+                    I hope we meet again in the future with a better version of ourselves,
+                    Because our time together is not over yet.
                 </p>
+
+                <p>
+                    Please drop me a message after you read this, let's just have talk.
+                    I love you sayang.
 
                 <p class="script" style="font-size:24px;">
 
                     With care,<br>
 
-                    Your Name
+                    Ukyle
 
                 </p>
 
@@ -1928,7 +2242,7 @@ footer {
     <div class="wrap">
 
         <div class="script" style="font-size:25px;">
-            Some memories are held softly.
+            Let's create some beautiful memories again in the future.
         </div>
 
         <div class="rule"></div>
@@ -2001,6 +2315,7 @@ document
     });
 
 
+
 /* =================================
    BACKGROUND MUSIC FUNCTION
 ================================= */
@@ -2020,50 +2335,238 @@ const musicExpand =
 const volumeSlider =
     document.getElementById("volume-slider");
 
+const songSelector =
+    document.getElementById("song-selector");
+
+const musicPanel =
+    document.getElementById("music-panel");
+
+
+// DEFAULT MUSIC VOLUME
+
 backgroundMusic.volume = 0.3;
 
 
+// =================================
+// CUSTOMISE YOUR PLAYLIST HERE
+// =================================
+
+const playlist = [
+
+    {
+        title: "La La Lost You",
+        artist: "NIKI",
+        src: "music/NIKI - La La Lost You (Live) _ Acoustic Sessions.mp3"
+    },
+
+    {
+        title: "honeybee",
+        artist: "Olivia Rodrigo",
+        src: "music/Olivia Rodrigo - honeybee (Lyric Video).mp3"
+    },
+
+    {
+        title: "You'll Be In My Heart",
+        artist: "NIKI",
+        src: "music/NIKI - You'll Be In My Heart (Lyrics).mp3"
+    },
+
+    {
+        title: "Lover",
+        artist: "Taylor Swift Feat. Shawn Mendes",
+        src: "music/Taylor Swift - Lover Remix Feat. Shawn Mendes (Lyric Video).mp3"
+    },
+    
+    {
+        title: "The Night We Met",
+        artist: "Lord Huron",
+        src: "music/Lord Huron - The Night We Met (Lyrics).mp3"
+    }
+];
+
+let currentSong = 0;
+
+
+// =================================
+// GENERATE SONG DROPDOWN
+// =================================
+
+playlist.forEach(function(song, index) {
+
+    const option = document.createElement("option");
+
+    option.value = index;
+
+    option.textContent =
+        song.title + " - " + song.artist;
+
+    songSelector.appendChild(option);
+
+});
+
+
+// =================================
+// LOAD SELECTED SONG
+// =================================
+
+function loadSong(index) {
+
+    currentSong = index;
+
+    backgroundMusic.src =
+        playlist[index].src;
+
+    document.querySelector(".music-title")
+        .textContent = playlist[index].title;
+
+    document.querySelector(".music-artist")
+        .textContent = playlist[index].artist;
+
+    songSelector.value = String(index);
+
+}
+
+
+// =================================
 // START MUSIC AFTER LOGIN
+// =================================
 
 function startMusic() {
 
     musicPlayer.style.display = "block";
 
-    backgroundMusic.play().catch(() => {
-        console.log("Press play to start music.");
+    backgroundMusic.play().catch((error) => {
+
+        console.log("Music playback failed:", error);
+
+        musicButton.textContent = "▶";
+        musicButton.setAttribute(
+            "aria-label",
+            "Play music"
+        );
+
     });
 
 }
 
 
-// PLAY AND PAUSE
+// =================================
+// SELECT A SONG
+// =================================
 
-function toggleMusic() {
+function selectSong(index) {
 
-    if (backgroundMusic.paused) {
+    const selectedIndex = Number(index);
+
+    if (
+        selectedIndex >= 0 &&
+        selectedIndex < playlist.length
+    ) {
+
+        loadSong(selectedIndex);
+
         startMusic();
-    } else {
-        backgroundMusic.pause();
+
     }
 
 }
 
 
-// OPEN AND CLOSE MUSIC PANEL
+// =================================
+// PLAY NEXT SONG
+// =================================
 
-function toggleMusicPanel() {
+function nextSong() {
 
-    document.getElementById("music-panel")
-        .classList.toggle("show");
+    currentSong =
+        (currentSong + 1) % playlist.length;
+
+    loadSong(currentSong);
+
+    startMusic();
 
 }
 
 
+// =================================
+// PLAY PREVIOUS SONG
+// =================================
+
+function previousSong() {
+
+    currentSong =
+        (currentSong - 1 + playlist.length)
+        % playlist.length;
+
+    loadSong(currentSong);
+
+    startMusic();
+
+}
+
+
+// =================================
+// AUTOMATIC NEXT SONG
+// =================================
+
+backgroundMusic.addEventListener(
+    "ended",
+    nextSong
+);
+
+
+// =================================
+// PLAY AND PAUSE
+// =================================
+
+function toggleMusic() {
+
+    if (backgroundMusic.paused) {
+
+        startMusic();
+
+    } else {
+
+        backgroundMusic.pause();
+
+    }
+
+}
+
+
+// =================================
+// OPEN AND CLOSE MUSIC PANEL
+// =================================
+
+function toggleMusicPanel() {
+
+    const isOpen =
+        musicPanel.classList.toggle("show");
+
+    musicExpand.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    musicExpand.setAttribute(
+        "aria-label",
+        isOpen
+            ? "Close music controls"
+            : "Open music controls"
+    );
+
+}
+
+
+// =================================
 // CHANGE VOLUME
+// =================================
 
 function changeVolume(value) {
 
-    backgroundMusic.volume = Number(value) / 100;
+    backgroundMusic.volume =
+        Number(value) / 100;
+
     backgroundMusic.muted = false;
 
     updateVolumeDisplay();
@@ -2071,18 +2574,23 @@ function changeVolume(value) {
 }
 
 
+// =================================
 // MUTE AND UNMUTE
+// =================================
 
 function toggleMute() {
 
-    backgroundMusic.muted = !backgroundMusic.muted;
+    backgroundMusic.muted =
+        !backgroundMusic.muted;
 
     updateVolumeDisplay();
 
 }
 
 
+// =================================
 // UPDATE VOLUME DISPLAY
+// =================================
 
 function updateVolumeDisplay() {
 
@@ -2095,32 +2603,75 @@ function updateVolumeDisplay() {
     document.getElementById("volume-value")
         .textContent = volume + "%";
 
-    document.getElementById("mute-button")
-        .textContent = volume === 0 ? "🔇" : "🔊";
+    const muteButton =
+        document.getElementById("mute-button");
+
+    muteButton.textContent =
+        volume === 0 ? "🔇" : "🔊";
+
+    muteButton.setAttribute(
+        "aria-label",
+        backgroundMusic.muted
+            ? "Unmute music"
+            : "Mute music"
+    );
 
 }
 
 
-// UPDATE PLAY AND PAUSE ICONS
-
+// =================================
+// UPDATE PLAYING ICON
+// =================================
 
 backgroundMusic.addEventListener("play", () => {
 
-    musicButton.innerHTML = "❚❚";
-    musicButton.setAttribute("aria-label", "Pause music");
+    musicButton.textContent = "❚❚";
+
+    musicButton.setAttribute(
+        "aria-label",
+        "Pause music"
+    );
 
     musicExpand.classList.add("playing");
 
 });
 
+
+// =================================
+// UPDATE PAUSED ICON
+// =================================
+
 backgroundMusic.addEventListener("pause", () => {
 
-    musicButton.innerHTML = "▶";
-    musicButton.setAttribute("aria-label", "Play music");
+    musicButton.textContent = "▶";
+
+    musicButton.setAttribute(
+        "aria-label",
+        "Play music"
+    );
 
     musicExpand.classList.remove("playing");
 
 });
+
+
+// =================================
+// SYNCHRONISE VOLUME
+// =================================
+
+backgroundMusic.addEventListener(
+    "volumechange",
+    updateVolumeDisplay
+);
+
+
+// =================================
+// INITIALISE MUSIC PLAYER
+// =================================
+
+loadSong(0);
+
+updateVolumeDisplay();
 
 
 /* =================================
@@ -2223,7 +2774,7 @@ Aniq`
 
         heading: "What I have learned",
 
-        body: `Dear You,
+        body: `Dear Baby Humaira,
 
 Time has given me space to reflect
 and understand things more honestly.
@@ -2232,7 +2783,10 @@ I cannot rewrite the past, but I can
 take responsibility for my actions
 and carry those lessons forward.
 
-[Write your own letter here.]
+I will keep learning and growing
+as for now. Once time is ready, 
+I hope we can meet again
+because our story is not over yet.
 
 With care,
 Aniq`
@@ -2246,15 +2800,17 @@ Aniq`
 
         heading: "Things I never said",
 
-        body: `Dear You,
+        body: `Dear Love Humaira,
 
-There were things I struggled
-to put into words.
+I wish I had told you more often how much you meant to me.
+I wish I had understood your heart before I hurt it.
 
-This page is a little place
-for those thoughts.
+There were little things about you that I cherished but rarely expressed.
+I regret the moments when my actions failed to reflect my love.
 
-[Write your own letter here.]
+Even now, your name remains somewhere in my prayers.
+I hope that life treats you gently, wherever it takes you.
+And if Allah ever allows our paths to cross again, I hope you meet a better version of me.
 
 With care,
 Aniq`
@@ -2268,18 +2824,17 @@ Aniq`
 
         heading: "A little wish",
 
-        body: `Dear You,
+        body: `Dear My Fairy Baby Humaira,
 
-I hope the future brings you
-beautiful experiences, peaceful days,
-and reasons to smile.
+You were the painter of my life,
+filling my world with colours I never knew existed.
+Let's paint our future together, 
+with love and understanding as our palette.
 
-May life treat you kindly,
-wherever your journey takes you.
+No matter how many storms we face, No matter how many times we fall.
+Let's hold hands and walk through it together, because I want to be with you for the rest of my life.
 
-[Write your own letter here.]
-
-With care,
+Sincerely,
 love`
 
     }
